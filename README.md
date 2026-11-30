@@ -3,6 +3,9 @@
 ## Project Overview
 KeycloakDemo is a centralized authentication and authorization project using Keycloak and ASP.NET Core.
 
+## Developer
+**Arpit Kamble**
+
 ## Technologies Used
 - C#
 - ASP.NET Core
@@ -19,7 +22,7 @@ KeycloakDemo is a centralized authentication and authorization project using Key
 - Login and logout functionality
 
 ## Project Objective
-The objective of this project is to demonstrate how Keycloak can be integrated with an ASP.NET Core application for centralized identity and access management.
+To demonstrate the integration of Keycloak with an ASP.NET Core application for centralized identity and access management.
 
 ## How to Run
 1. Install the .NET SDK.
@@ -28,6 +31,5 @@ The objective of this project is to demonstrate how Keycloak can be integrated w
 4. Update the application configuration.
 5. Run the ASP.NET Core application.
 
-## Credits
-Original project developed by [Friend's Name].
-Uploaded and maintained by Arpit Kamble with permission for learning and educational purposes.
+## Author
+Arpit Kamble
