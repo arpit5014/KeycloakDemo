@@ -1,0 +1,83 @@
+{
+  "realm": "college-realm",
+  "enabled": true,
+  "displayName": "College Demo",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "groups": [
+    { "name": "Students", "path": "/Students" },
+    { "name": "Teachers", "path": "/Teachers" },
+    { "name": "Admins", "path": "/Admins" }
+  ],
+  "clients": [
+    {
+      "clientId": "college-app",
+      "name": "College Demo ASP.NET App",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "dev-college-app-secret",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:5198/signin-oidc"],
+      "webOrigins": ["http://localhost:5198"],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:5198/*",
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocolMappers": [
+        {
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "consentRequired": false,
+          "config": {
+            "full.path": "true",
+            "claim.name": "groups",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "student",
+      "enabled": true,
+      "email": "student@example.test",
+      "emailVerified": true,
+      "firstName": "Sam",
+      "lastName": "Student",
+      "credentials": [{ "type": "password", "value": "Student123!", "temporary": false }],
+      "groups": ["/Students"]
+    },
+    {
+      "username": "teacher",
+      "enabled": true,
+      "email": "teacher@example.test",
+      "emailVerified": true,
+      "firstName": "Taylor",
+      "lastName": "Teacher",
+      "credentials": [{ "type": "password", "value": "Teacher123!", "temporary": false }],
+      "groups": ["/Teachers"]
+    },
+    {
+      "username": "admin-user",
+      "enabled": true,
+      "email": "admin@example.test",
+      "emailVerified": true,
+      "firstName": "Alex",
+      "lastName": "Admin",
+      "credentials": [{ "type": "password", "value": "Admin123!", "temporary": false }],
+      "groups": ["/Admins"]
+    }
+  ]
+}
